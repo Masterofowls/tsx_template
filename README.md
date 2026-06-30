@@ -46,6 +46,35 @@ pnpm run template:init my-app --template frontend --install
 pnpm run template:init my-app --template fullstack --install
 ```
 
+### Option D: one-command git clone + create bootstrap
+
+Direct Node command:
+
+```bash
+node ./scripts/bootstrap-from-git.mjs <repo-url> my-app frontend --install --branch main
+```
+
+PowerShell wrapper:
+
+```powershell
+.\scripts\bootstrap-from-git.ps1 -RepoUrl <repo-url> -ProjectName my-app -Template frontend -Install -Branch main
+```
+
+Shell wrapper:
+
+```bash
+./scripts/bootstrap-from-git.sh <repo-url> my-app frontend --install main
+```
+
+Batch wrapper:
+
+```bat
+scripts\bootstrap-from-git.bat <repo-url> my-app frontend --install --branch main
+```
+
+This bootstrap flow clones the template repository into a temporary folder, runs the generator in your
+current working directory, then removes the temporary clone automatically.
+
 ## GitHub template repository setup
 
 When you push this repo to GitHub, enable **Settings -> General -> Template repository**.
