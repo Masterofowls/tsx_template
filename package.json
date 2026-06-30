@@ -3,6 +3,11 @@
   "version": "0.1.0",
   "description": "CLI to scaffold adaptive React + TypeScript templates",
   "type": "module",
+  "scripts": {
+    "template:init": "node ./bin/create-adaptive-react-template.mjs",
+    "template:frontend": "node ./bin/create-adaptive-react-template.mjs my-frontend-app --template frontend",
+    "template:fullstack": "node ./bin/create-adaptive-react-template.mjs my-fullstack-app --template fullstack"
+  },
   "bin": {
     "create-adaptive-react-template": "bin/create-adaptive-react-template.mjs"
   },

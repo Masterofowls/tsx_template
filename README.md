@@ -7,6 +7,50 @@ Scaffolds advanced, minimal, structured, reusable React + TypeScript projects th
 
 It is designed for scalable use cases, including frontend-only and fullstack setups.
 
+## Reusable repository mode (no npm publish required)
+
+If you cannot publish to npm yet, use this repository directly as your reusable template source.
+
+### Option A: clone/fork and scaffold locally
+
+```bash
+git clone <your-repo-url> create-adaptive-react-template
+cd create-adaptive-react-template
+node ./bin/create-adaptive-react-template.mjs my-app --template frontend --install
+```
+
+Or for fullstack:
+
+```bash
+node ./bin/create-adaptive-react-template.mjs my-app --template fullstack --install
+```
+
+### Option B: helper scripts from this repo
+
+Windows PowerShell:
+
+```powershell
+.\scripts\create-template.ps1 -ProjectName my-app -Template frontend -Install
+```
+
+Linux/macOS:
+
+```bash
+./scripts/create-template.sh my-app frontend --install
+```
+
+### Option C: package scripts
+
+```bash
+pnpm run template:init my-app --template frontend --install
+pnpm run template:init my-app --template fullstack --install
+```
+
+## GitHub template repository setup
+
+When you push this repo to GitHub, enable **Settings -> General -> Template repository**.
+After that, you can generate new repos from this template and run the local scaffold command.
+
 ## Quick start
 
 ### npm create
