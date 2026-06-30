@@ -1,0 +1,34 @@
+{
+  "name": "__PROJECT_NAME__",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@10",
+  "scripts": {
+    "dev": "concurrently -k \"pnpm --filter @template/api dev\" \"pnpm --filter @template/web dev\"",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "lint:styles": "stylelint \"apps/web/src/**/*.{css,scss}\"",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test",
+    "quality": "pnpm lint && pnpm lint:styles && pnpm typecheck && pnpm test",
+    "deps:check": "depcheck --ignore-bin-package=true",
+    "deps:update": "ncu -u && pnpm install",
+    "seo:analyze": "seo-analyzer http://localhost:9000 --print",
+    "env:check": "dotenvx run -- node scripts/env-check.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@playwright/test": "^1.54.2",
+    "concurrently": "^9.1.2",
+    "depcheck": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "dotenvx": "^1.29.1",
+    "npm-check-updates": "^17.1.15",
+    "seo-analyzer": "^0.5.1",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard": "^36.0.1",
+    "typescript": "^5.7.3"
+  }
+}

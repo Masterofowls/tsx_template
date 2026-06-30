@@ -1,0 +1,52 @@
+{
+  "name": "__PROJECT_NAME__",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 9000",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 9000",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "lint:styles": "stylelint \"src/**/*.{css,scss}\"",
+    "test": "jest --config jest.config.cjs --runInBand",
+    "test:watch": "jest --config jest.config.cjs --watch",
+    "test:e2e": "playwright test",
+    "quality": "pnpm lint && pnpm lint:styles && pnpm typecheck && pnpm test",
+    "deps:check": "depcheck --ignores=\"@types/jest,@types/node,@types/react,@types/react-dom\"",
+    "deps:update": "ncu -u && pnpm install",
+    "seo:analyze": "seo-analyzer http://localhost:9000 --print",
+    "env:check": "dotenvx run -- node -e \"import('dotenv').then(({config}) => { config(); if (!process.env.NODE_ENV) { throw new Error('NODE_ENV is missing'); } console.log('Environment variables look good'); })\""
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xss": "^1.0.15"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@playwright/test": "^1.54.2",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.0.1",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^22.12.0",
+    "@types/react": "^18.3.16",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "depcheck": "^1.4.7",
+    "dotenv": "^16.5.0",
+    "dotenvx": "^1.29.1",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
+    "npm-check-updates": "^17.1.15",
+    "seo-analyzer": "^0.5.1",
+    "stylelint": "^16.12.0",
+    "stylelint-config-standard": "^36.0.1",
+    "ts-jest": "^29.2.5",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11"
+  }
+}

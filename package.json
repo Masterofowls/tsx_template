@@ -1,0 +1,27 @@
+{
+  "name": "create-adaptive-react-template",
+  "version": "0.1.0",
+  "description": "CLI to scaffold adaptive React + TypeScript templates",
+  "type": "module",
+  "bin": {
+    "create-adaptive-react-template": "bin/create-adaptive-react-template.mjs"
+  },
+  "files": [
+    "bin",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "create",
+    "react",
+    "typescript",
+    "template",
+    "scaffold",
+    "pnpm"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.18.0"
+  }
+}
